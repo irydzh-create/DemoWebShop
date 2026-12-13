@@ -34,3 +34,21 @@ Both TAG_NAME and CSS_SELECTOR returned identical results for all 10 tags in Sel
 A fixed waiting time does not guarantee stable results. In future tests, WebDriverWait should be used to wait for specific conditions.
 
 The exact causes of the differences have not yet been confirmed.number of elements depends on the moment of execution. A fixed waiting time does not guarantee stable results. In future tests, WebDriverWait should be used to wait for specific conditions.
+
+**Update — 30.11.2026**
+
+Following the teacher's feedback, I replaced `time.sleep(5)` with an explicit wait using `WebDriverWait` and `EC.presence_of_element_located()`.
+
+The script waits for the presence of a product card (`.product-item`).
+
+I executed the script three times. All three runs returned identical results for all 10 HTML tags.
+
+Results:
+- div: 150
+- img: 10
+- span: 23
+
+Both TAG_NAME and CSS_SELECTOR returned identical results.
+
+Conclusion:
+Explicit waiting produced consistent results in all three test runs. However, the presence of a product card does not guarantee that all dynamic elements have finished loading.

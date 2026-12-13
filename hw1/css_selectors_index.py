@@ -1,16 +1,25 @@
-import time
-from selenium import webdriver #Управление браузером
-from selenium.webdriver.common.by import By #Стратегии поиска
+
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 driver = webdriver.Chrome()
 
-try:#Выполнение действий
-
+try:
     # Open website
     driver.get("https://demowebshop.tricentis.com/")
-    time.sleep(5)
+
+    # Wait for a product card
+    WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located(
+            (By.CSS_SELECTOR, ".product-item")
+        )
+    )
+
     print("URL:", driver.current_url)
     print("Title:", driver.title)
+
 
     # By tag name         #Поиск элемента .find_element()
     div = driver.find_elements(By.TAG_NAME, "div")
