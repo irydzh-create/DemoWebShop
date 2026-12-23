@@ -1,5 +1,24 @@
+# IDE
 .idea/
+.vscode/
+
+# Test artifacts
+logs/
+screenshots/
+
+# Virtual environments
 .venv/
-__pycache__/
-*.pyc
+venv/
+env/
 .env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest
+.pytest_cache/
+
+# macOS
+.DS_Store
